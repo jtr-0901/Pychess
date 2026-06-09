@@ -7,6 +7,11 @@ import sys
 # Ensure imports work from correct paths when packaged via buildozer
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
+# Handle PyInstaller path extraction for resources
+if getattr(sys, 'frozen', False):
+    from kivy.resources import resource_add_path
+    resource_add_path(sys._MEIPASS)
+
 from database.history import init_db
 from ui.screens import MenuScreen, DifficultyScreen, GameScreen, HistoryScreen, TimeSelectionScreen
 

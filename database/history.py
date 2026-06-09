@@ -2,7 +2,16 @@ import sqlite3
 import os
 import datetime
 
-DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'chess_history.db')
+import sys
+
+if getattr(sys, 'frozen', False):
+    # Running in a PyInstaller bundle, save database in the directory of the executable
+    DB_DIR = os.path.dirname(sys.executable)
+else:
+    # Running in development, save database in the project root directory
+    DB_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+
+DB_PATH = os.path.join(DB_DIR, 'chess_history.db')
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
